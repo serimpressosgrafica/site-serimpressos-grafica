@@ -34,20 +34,22 @@ Do Instagram @serimpressosgrafica.com.br:
 - Sacola de papel com logomarca de loja; tags e cartão de agradecimento
   (recortes de foto real publicada no perfil).
 Avatar flutuante: `assets/img/atendente-serimpressos-grafica.webp`.
+Fotos de produto de envelopes e catálogos adicionadas em 2026-12-22
+(`envelope-personalizado-empresa-sao-luis-ma.jpg` e
+`catalogo-personalizado-empresa-sao-luis-ma.jpg`).
 
 ## Pendências antes de publicar
 1. **Avaliações reais do Google** (pelo menos 3): não foram acessíveis em fonte
    pública nesta construção; seção está preparada e marcada no código de
    `index.html`. Inserir nome, nota e texto reais do Perfil da Empresa — nunca inventar.
-2. **Foto real de envelopes e de catálogos:** não encontrada no blog nem no
-   Instagram; cartões mostram "Foto real em breve". Enviar fotos para substituir.
-3. **YouTube e LinkedIn:** URLs ainda não confirmadas; ícones no rodapé apontam
+2. **YouTube e LinkedIn:** URLs ainda não confirmadas; ícones no rodapé apontam
    para `#` com comentário de pendência no código. Não inventar URLs.
-4. **Medição:** preencher IDs em `assets/js/config.js` (Google Analytics,
+3. **Medição:** preencher IDs em `assets/js/config.js` (Google Analytics,
    Tag Manager/Google Ads, pixel da Meta) e colar a meta tag de verificação do
    Search Console no `<head>` (comentário marcado). Scripts só carregam após
    consentimento de cookies.
-5. **Domínio final:** trocar `SEU-DOMINIO` em `sitemap.xml` e `robots.txt`.
-6. **Logotipo:** o arquivo enviado está cortado na direita (400×400); o cabeçalho
+4. **Domínio final:** trocar `SEU-DOMINIO` em `sitemap.xml` e `robots.txt`.
+5. **Logotipo:** o arquivo enviado está cortado na direita (400×400); o cabeçalho
    usa o nome em texto. Enviar logotipo completo para usar como imagem.
-7. Foto de panfletos é pequena (300×300); se houver foto maior, substituir.
+6. Fotos de panfletos (300×300), envelopes e catálogos (492×356) são pequenas;
+   se houver fotos maiores, substituir.

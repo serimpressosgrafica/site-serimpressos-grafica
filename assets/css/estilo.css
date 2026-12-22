@@ -103,10 +103,26 @@ footer a{color:#fff}
 .carrossel-bolinha.ativa{background:var(--amarelo);border-color:var(--amarelo)}
 .carrossel :focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
 @media(max-width:680px){
- .carrossel-slide{grid-template-columns:1fr;gap:1.2rem;padding:0}
+ /* Banner horizontal no celular: texto à esquerda, foto à direita, faixa baixa */
+ .hero .carrossel-caixa{padding:1rem 0 .9rem}
+ .hero.carrossel{padding-bottom:0}
+ .carrossel-slide{grid-template-columns:1.3fr .7fr;gap:.85rem;padding:0;align-items:stretch}
+ .carrossel-slide>div{display:flex;flex-direction:column;justify-content:center;min-width:0}
+ .carrossel-slide .selo{align-self:flex-start;font-size:.66rem;padding:.14rem .55rem}
+ .hero .carrossel-slide h1,.hero .carrossel-slide h2{font-size:1.12rem;line-height:1.16;margin:.35rem 0 .4rem}
+ .hero .carrossel-slide p{font-size:.78rem;line-height:1.38;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .hero .carrossel-slide .acoes{flex-direction:column;align-items:stretch;gap:.4rem;margin-top:.65rem}
+ .hero .carrossel-slide .acoes .btn{font-size:.74rem;padding:.42rem .6rem}
+ .hero .carrossel-slide img{height:100%;min-height:190px;aspect-ratio:auto;object-fit:contain;background:var(--verde-claro);border-radius:12px}
  .carrossel-seta{display:none}
+ .carrossel-bolinhas{margin-top:.75rem}
  .carrossel-bolinha{width:16px;height:16px}
- .hero .carrossel-caixa{padding:1.8rem 0 1.4rem}
+}
+@media(max-width:380px){
+ .carrossel-slide{grid-template-columns:1.35fr .65fr;gap:.65rem}
+ .hero .carrossel-slide h1,.hero .carrossel-slide h2{font-size:1rem}
+ .hero .carrossel-slide p{-webkit-line-clamp:2}
+ .hero .carrossel-slide img{min-height:170px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}

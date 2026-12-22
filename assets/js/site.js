@@ -1,0 +1,116 @@
+(function(){
+"use strict";
+var cfg=window.SERIMPRESSOS_CONFIG||{};
+var numero=cfg.whatsapp||"5598920027341";
+function wa(texto){return "https://wa.me/"+numero+"?text="+encodeURIComponent(texto);}
+
+/* Lista de orçamento (sem preços, sem carrinho): selecionar vários produtos
+   e enviar todos de uma vez numa única mensagem de WhatsApp. */
+var CHAVE="serimpressos-lista-orcamento";
+var lista=[];
+try{lista=JSON.parse(localStorage.getItem(CHAVE)||"[]");}catch(e){lista=[];}
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(lista));}catch(e){}}
+
+var barra=document.createElement("div");
+barra.className="barra-lista";barra.setAttribute("role","region");barra.setAttribute("aria-label","Lista de orçamento");
+barra.innerHTML='<span class="contagem"></span><button type="button" class="ver">Ver lista</button><button type="button" class="enviar">Enviar pelo WhatsApp</button>';
+document.body.appendChild(barra);
+
+var painel=document.createElement("div");
+painel.className="painel-lista";
+painel.innerHTML='<div class="caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-lista">'+
+ '<h2 id="titulo-lista">Sua lista de orçamento</h2>'+
+ '<p>Estes produtos serão enviados juntos, numa única mensagem, para o WhatsApp da Serimpressos Gráfica. Você pode remover itens antes de enviar.</p>'+
+ '<ul class="itens"></ul>'+
+ '<div class="acoes"><a class="btn enviar-todos" target="_blank" rel="noopener">Enviar lista pelo WhatsApp</a>'+
+ '<button type="button" class="btn secundario fechar">Continuar escolhendo</button></div></div>';
+document.body.appendChild(painel);
+
+function mensagemLista(){
+ var linhas=lista.map(function(p,i){return (i+1)+". "+p;});
+ return "Olá, Serimpressos Gráfica! Quero pedir orçamento destes produtos:\n"+linhas.join("\n")+
+  "\n\nPodem me passar valores, quantidades mínimas e prazos? Obrigado(a)!";
+}
+function atualizar(){
+ document.querySelectorAll("[data-produto]").forEach(function(input){
+   input.checked=lista.indexOf(input.getAttribute("data-produto"))>-1;
+ });
+ barra.querySelector(".contagem").textContent=lista.length===1?"1 produto selecionado":lista.length+" produtos selecionados";
+ barra.classList.toggle("visivel",lista.length>0);
+ var ul=painel.querySelector(".itens");ul.innerHTML="";
+ if(!lista.length){ul.innerHTML="<li>Nenhum produto selecionado ainda.</li>";}
+ lista.forEach(function(p){
+   var li=document.createElement("li");
+   var span=document.createElement("span");span.textContent=p;
+   var btn=document.createElement("button");btn.type="button";btn.className="remover";btn.textContent="Remover";
+   btn.setAttribute("aria-label","Remover "+p+" da lista de orçamento");
+   btn.addEventListener("click",function(){lista=lista.filter(function(x){return x!==p;});salvar();atualizar();});
+   li.appendChild(span);li.appendChild(btn);ul.appendChild(li);
+ });
+ var enviar=painel.querySelector(".enviar-todos");
+ enviar.href=wa(mensagemLista());
+ enviar.style.display=lista.length?"":"none";
+}
+document.querySelectorAll("[data-produto]").forEach(function(input){
+ input.addEventListener("change",function(){
+   var p=input.getAttribute("data-produto");
+   if(input.checked){if(lista.indexOf(p)===-1)lista.push(p);}
+   else{lista=lista.filter(function(x){return x!==p;});}
+   salvar();atualizar();
+ });
+});
+barra.querySelector(".ver").addEventListener("click",function(){painel.classList.add("aberto");});
+barra.querySelector(".enviar").addEventListener("click",function(){window.open(wa(mensagemLista()),"_blank","noopener");});
+painel.querySelector(".fechar").addEventListener("click",function(){painel.classList.remove("aberto");});
+painel.addEventListener("click",function(e){if(e.target===painel)painel.classList.remove("aberto");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")painel.classList.remove("aberto");});
+atualizar();
+
+/* Cookies / LGPD: medição só depois do consentimento e só com IDs preenchidos. */
+var CHAVE_COOKIES="serimpressos-consentimento-cookies";
+function carregarMedicao(){
+ if(cfg.googleAnalyticsId||cfg.googleAdsId){
+   var id=cfg.googleAnalyticsId||cfg.googleAdsId;
+   var s=document.createElement("script");s.async=true;
+   s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(id);
+   document.head.appendChild(s);
+   window.dataLayer=window.dataLayer||[];
+   window.gtag=function(){window.dataLayer.push(arguments);};
+   window.gtag("js",new Date());
+   if(cfg.googleAnalyticsId)window.gtag("config",cfg.googleAnalyticsId);
+   if(cfg.googleAdsId)window.gtag("config",cfg.googleAdsId);
+ }
+ if(cfg.googleTagManagerId){
+   window.dataLayer=window.dataLayer||[];
+   window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+   var g=document.createElement("script");g.async=true;
+   g.src="https://www.googletagmanager.com/gtm.js?id="+encodeURIComponent(cfg.googleTagManagerId);
+   document.head.appendChild(g);
+ }
+ if(cfg.metaPixelId){
+   /* Pixel da Meta: carregado somente após consentimento. */
+   var f=document.createElement("script");
+   f.textContent="!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+cfg.metaPixelId+"');fbq('track','PageView');";
+   document.head.appendChild(f);
+ }
+}
+var consentimento=null;
+try{consentimento=localStorage.getItem(CHAVE_COOKIES);}catch(e){}
+if(consentimento==="aceito"){carregarMedicao();}
+else if(consentimento!=="recusado"){
+ var caixa=document.createElement("div");
+ caixa.className="cookies visivel";caixa.setAttribute("role","region");caixa.setAttribute("aria-label","Aviso de cookies");
+ var prefixo=document.body.getAttribute("data-prefixo")||"";
+ caixa.innerHTML="<strong>Nós usamos cookies</strong><p>Usamos cookies para entender como o site é usado e melhorar nosso atendimento, conforme a LGPD. Leia a <a href=\""+prefixo+"privacidade.html\">política de privacidade</a>.</p>"+
+  '<div class="acoes"><button type="button" class="btn aceitar">Aceitar</button><button type="button" class="btn secundario recusar">Recusar</button></div>';
+ document.body.appendChild(caixa);
+ caixa.querySelector(".aceitar").addEventListener("click",function(){
+   try{localStorage.setItem(CHAVE_COOKIES,"aceito");}catch(e){}
+   caixa.remove();carregarMedicao();
+ });
+ caixa.querySelector(".recusar").addEventListener("click",function(){
+   try{localStorage.setItem(CHAVE_COOKIES,"recusado");}catch(e){}
+   caixa.remove();
+ });
+}
+})();

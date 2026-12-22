@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Atualizar com o domínio final: Sitemap: https://SEU-DOMINIO/sitemap.xml

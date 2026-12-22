@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trocar SEU-DOMINIO pelo domínio final ao publicar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://SEU-DOMINIO/index.html</loc></url>
+<url><loc>https://SEU-DOMINIO/blog.html</loc></url>
+<url><loc>https://SEU-DOMINIO/faq.html</loc></url>
+<url><loc>https://SEU-DOMINIO/privacidade.html</loc></url>
+<url><loc>https://SEU-DOMINIO/blog-sacola-de-papel-personalizada.html</loc></url>
+<url><loc>https://SEU-DOMINIO/blog-cartao-de-agradecimento.html</loc></url>
+<url><loc>https://SEU-DOMINIO/blog-tags-personalizadas.html</loc></url>
+</urlset>

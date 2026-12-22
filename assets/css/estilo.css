@@ -86,3 +86,29 @@ footer a{color:#fff}
  .cookies{left:3vw;right:3vw;max-width:none;bottom:86px}
  nav.principal{gap:.8rem;font-size:.95rem}
 }
+
+/* Carrossel de banners do topo (página inicial) */
+.hero .carrossel-caixa{display:block;position:relative;padding:2.4rem 0 1.6rem}
+.carrossel-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrossel-trilho::-webkit-scrollbar{display:none}
+.carrossel-slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:0 3.6rem}
+.hero .carrossel-slide h2{color:#fff;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:.4rem 0 1rem}
+.carrossel-seta{position:absolute;top:50%;transform:translateY(-70%);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:rgba(0,92,40,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.carrossel-seta:hover{background:var(--verde-escuro)}
+.carrossel-seta svg{width:22px;height:22px;fill:#fff}
+.carrossel-seta.anterior{left:0}
+.carrossel-seta.proxima{right:0}
+.carrossel-bolinhas{display:flex;gap:.55rem;justify-content:center;margin-top:1.3rem}
+.carrossel-bolinha{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
+.carrossel-bolinha.ativa{background:var(--amarelo);border-color:var(--amarelo)}
+.carrossel :focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+@media(max-width:680px){
+ .carrossel-slide{grid-template-columns:1fr;gap:1.2rem;padding:0}
+ .carrossel-seta{display:none}
+ .carrossel-bolinha{width:16px;height:16px}
+ .hero .carrossel-caixa{padding:1.8rem 0 1.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .carrossel-trilho{scroll-behavior:auto}
+}

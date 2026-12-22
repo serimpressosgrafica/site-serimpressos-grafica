@@ -114,3 +114,79 @@ else if(consentimento!=="recusado"){
  });
 }
 })();
+
+/* Carrossel de banners do topo: rotação automática suave, setas, bolinhas
+   e deslize (swipe) no celular. Pausa ao passar o mouse, tocar ou focar,
+   e não gira sozinho para quem prefere movimento reduzido. */
+(function(){
+"use strict";
+var carrossel=document.querySelector(".carrossel");
+if(!carrossel)return;
+var trilho=carrossel.querySelector(".carrossel-trilho");
+var slides=Array.prototype.slice.call(carrossel.querySelectorAll(".carrossel-slide"));
+var bolinhas=Array.prototype.slice.call(carrossel.querySelectorAll(".carrossel-bolinha"));
+var anterior=carrossel.querySelector(".carrossel-seta.anterior");
+var proxima=carrossel.querySelector(".carrossel-seta.proxima");
+if(!trilho||slides.length<2)return;
+var atual=0;
+var movimentoReduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var temporizador=null;
+var pausado=false;
+
+function marcar(){
+ bolinhas.forEach(function(b,i){
+   b.classList.toggle("ativa",i===atual);
+   if(i===atual)b.setAttribute("aria-current","true");
+   else b.removeAttribute("aria-current");
+ });
+ slides.forEach(function(s,i){
+   if(i===atual){s.removeAttribute("aria-hidden");s.removeAttribute("inert");}
+   else{s.setAttribute("aria-hidden","true");s.setAttribute("inert","");}
+ });
+}
+function irPara(i,suave){
+ atual=(i+slides.length)%slides.length;
+ trilho.scrollTo({left:slides[atual].offsetLeft,behavior:(suave&&!movimentoReduzido)?"smooth":"auto"});
+ marcar();
+}
+function parar(){if(temporizador){clearInterval(temporizador);temporizador=null;}}
+function girar(){
+ parar();
+ if(movimentoReduzido||pausado||document.hidden)return;
+ temporizador=setInterval(function(){irPara(atual+1,true);},5500);
+}
+function pausar(){pausado=true;parar();}
+function retomar(){pausado=false;girar();}
+
+if(anterior)anterior.addEventListener("click",function(){irPara(atual-1,true);girar();});
+if(proxima)proxima.addEventListener("click",function(){irPara(atual+1,true);girar();});
+bolinhas.forEach(function(b,i){
+ b.addEventListener("click",function(){irPara(i,true);girar();});
+});
+
+/* Deslize no celular: ao parar de rolar, sincroniza bolinha e slide ativo. */
+var rolagem=null;
+trilho.addEventListener("scroll",function(){
+ if(rolagem)clearTimeout(rolagem);
+ rolagem=setTimeout(function(){
+   var i=Math.round(trilho.scrollLeft/trilho.clientWidth);
+   if(i!==atual&&i>=0&&i<slides.length){atual=i;marcar();}
+ },120);
+},{passive:true});
+
+carrossel.addEventListener("mouseenter",pausar);
+carrossel.addEventListener("mouseleave",retomar);
+carrossel.addEventListener("focusin",pausar);
+carrossel.addEventListener("focusout",function(e){
+ if(!carrossel.contains(e.relatedTarget))retomar();
+});
+trilho.addEventListener("touchstart",pausar,{passive:true});
+trilho.addEventListener("touchend",function(){setTimeout(retomar,4000);},{passive:true});
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden)parar();else girar();
+});
+window.addEventListener("resize",function(){irPara(atual,false);});
+
+marcar();
+girar();
+})();

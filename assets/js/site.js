@@ -190,3 +190,30 @@ window.addEventListener("resize",function(){irPara(atual,false);});
 marcar();
 girar();
 })();
+
+/* Boas-vindas em áudio: os navegadores bloqueiam som automático ao abrir
+   a página, então a mensagem toca no primeiro toque/clique da visita,
+   uma única vez por sessão. */
+(function(){
+"use strict";
+if(!("speechSynthesis" in window))return;
+var CHAVE="serimpressos-boas-vindas-audio";
+try{if(sessionStorage.getItem(CHAVE))return;}catch(e){}
+var jaFalou=false;
+function falar(){
+ if(jaFalou)return;
+ jaFalou=true;
+ try{sessionStorage.setItem(CHAVE,"1");}catch(e){}
+ var fala=new SpeechSynthesisUtterance("Olá, seja bem-vindo à Serimpressos Gráfica, em que posso ajudar?");
+ fala.lang="pt-BR";
+ fala.rate=0.98;
+ var vozes=window.speechSynthesis.getVoices()||[];
+ var voz=vozes.filter(function(v){return /^pt[-_]BR/i.test(v.lang);})[0]||
+         vozes.filter(function(v){return /^pt/i.test(v.lang);})[0];
+ if(voz)fala.voice=voz;
+ window.speechSynthesis.cancel();
+ window.speechSynthesis.speak(fala);
+}
+document.addEventListener("pointerdown",falar,{once:true,passive:true});
+document.addEventListener("keydown",falar,{once:true});
+})();

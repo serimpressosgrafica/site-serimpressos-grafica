@@ -4,6 +4,63 @@ var cfg=window.SERIMPRESSOS_CONFIG||{};
 var numero=cfg.whatsapp||"5598920027341";
 function wa(texto){return "https://wa.me/"+numero+"?text="+encodeURIComponent(texto);}
 
+/* Rastreamento de origem: identifica de onde o visitante veio
+   (UTMs dos links de divulgação ou site de origem) e leva essa
+   informação para a mensagem do WhatsApp e para os eventos de
+   medição, quando os IDs estiverem configurados em config.js. */
+var origem=(function(){
+ var CHAVE_ORIGEM="serimpressos-origem-visita";
+ var nomes={"instagram":"Instagram","facebook":"Facebook","google":"Google","google_perfil":"Perfil da Empresa no Google","google-meu-negocio":"Perfil da Empresa no Google","linkedin":"LinkedIn","youtube":"YouTube","tiktok":"TikTok","direct_prospeccao":"prospecção da Serimpressos","prospeccao":"prospecção da Serimpressos","whatsapp":"WhatsApp"};
+ var params=new URLSearchParams(window.location.search);
+ var fonte=(params.get("utm_source")||"").toLowerCase().trim();
+ var dados=null;
+ if(fonte){
+   dados={source:fonte,medium:(params.get("utm_medium")||"").toLowerCase().trim(),campaign:(params.get("utm_campaign")||"").toLowerCase().trim()};
+ }else{
+   try{dados=JSON.parse(sessionStorage.getItem(CHAVE_ORIGEM)||"null");}catch(e){dados=null;}
+   if(!dados&&document.referrer){
+     var ref=document.referrer.toLowerCase();
+     var mapa=[["instagram.","instagram"],["facebook.","facebook"],["google.","google"],["linkedin.","linkedin"],["youtube.","youtube"],["youtu.be","youtube"],["tiktok.","tiktok"]];
+     for(var i=0;i<mapa.length;i++){
+       if(ref.indexOf(mapa[i][0])>-1){dados={source:mapa[i][1],medium:"referencia",campaign:""};break;}
+     }
+   }
+ }
+ if(dados&&dados.source){
+   try{sessionStorage.setItem(CHAVE_ORIGEM,JSON.stringify(dados));}catch(e){}
+   dados.rotulo=nomes[dados.source]||dados.source;
+ }
+ return dados;
+})();
+function textoOrigem(){
+ return origem&&origem.rotulo?" (vim pelo "+origem.rotulo+")":"";
+}
+function registrarEventoWhatsApp(destino){
+ var dadosEvento={event:"clique_whatsapp",origem:origem?origem.source:"direto",meio:origem?origem.medium:"",campanha:origem?origem.campaign:"",destino:destino||""};
+ if(cfg.googleAnalyticsId||cfg.googleTagManagerId||cfg.googleAdsId){
+   window.dataLayer=window.dataLayer||[];
+   window.dataLayer.push(dadosEvento);
+   if(typeof window.gtag==="function"&&(cfg.googleAnalyticsId||cfg.googleAdsId)){
+     window.gtag("event","clique_whatsapp",{origem:dadosEvento.origem,meio:dadosEvento.meio,campanha:dadosEvento.campanha});
+   }
+ }
+ if(cfg.metaPixelId&&typeof window.fbq==="function"){
+   window.fbq("trackCustom","CliqueWhatsApp",{origem:dadosEvento.origem,meio:dadosEvento.meio,campanha:dadosEvento.campanha});
+ }
+}
+/* Acrescenta a origem à mensagem de todos os links de WhatsApp da página. */
+document.querySelectorAll('a[href*="wa.me/"]').forEach(function(link){
+ try{
+   var url=new URL(link.href);
+   var texto=url.searchParams.get("text")||"Olá, Serimpressos Gráfica! Quero pedir um orçamento.";
+   if(textoOrigem()&&texto.indexOf("(vim pelo")===-1){
+     url.searchParams.set("text",texto+textoOrigem());
+     link.href=url.toString();
+   }
+ }catch(e){}
+ link.addEventListener("click",function(){registrarEventoWhatsApp(link.textContent.trim());});
+});
+
 /* Lista de orçamento (sem preços, sem carrinho): selecionar vários produtos
    e enviar todos de uma vez numa única mensagem de WhatsApp. */
 var CHAVE="serimpressos-lista-orcamento";
@@ -29,7 +86,7 @@ document.body.appendChild(painel);
 function mensagemLista(){
  var linhas=lista.map(function(p,i){return (i+1)+". "+p;});
  return "Olá, Serimpressos Gráfica! Quero pedir orçamento destes produtos:\n"+linhas.join("\n")+
-  "\n\nPodem me passar valores, quantidades mínimas e prazos? Obrigado(a)!";
+  "\n\nPodem me passar valores, quantidades mínimas e prazos? Obrigado(a)!"+textoOrigem();
 }
 function atualizar(){
  document.querySelectorAll("[data-produto]").forEach(function(input){
@@ -60,8 +117,9 @@ document.querySelectorAll("[data-produto]").forEach(function(input){
  });
 });
 barra.querySelector(".ver").addEventListener("click",function(){painel.classList.add("aberto");});
-barra.querySelector(".enviar").addEventListener("click",function(){window.open(wa(mensagemLista()),"_blank","noopener");});
+barra.querySelector(".enviar").addEventListener("click",function(){registrarEventoWhatsApp("Lista de orçamento");window.open(wa(mensagemLista()),"_blank","noopener");});
 painel.querySelector(".fechar").addEventListener("click",function(){painel.classList.remove("aberto");});
+painel.querySelector(".enviar-todos").addEventListener("click",function(){registrarEventoWhatsApp("Lista de orçamento");});
 painel.addEventListener("click",function(e){if(e.target===painel)painel.classList.remove("aberto");});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")painel.classList.remove("aberto");});
 atualizar();

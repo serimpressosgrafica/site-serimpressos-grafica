@@ -53,3 +53,28 @@ Fotos de produto de envelopes e catálogos adicionadas em 2026-12-22
    usa o nome em texto. Enviar logotipo completo para usar como imagem.
 6. Fotos de panfletos (300×300), envelopes e catálogos (492×356) são pequenas;
    se houver fotos maiores, substituir.
+
+## Atualização de 24/12/2026 — atendente, WhatsApp e origem
+- Atendente padrão de corpo inteiro (terninho verde, blusa branca canoa,
+  sapato preto) em `assets/img/atendente-serimpressos-grafica-terninho-verde.webp`,
+  bem grande no topo da home, logo após o carrossel, inteira e sem corte.
+- WhatsApp (98) 92002-7341 bem visível: barra do topo, botão no cabeçalho,
+  seção da atendente, cartões de produto, seção de sacolas, avaliações,
+  contato no rodapé e avatar flutuante com balão.
+- Rastreamento de origem em `assets/js/site.js`: captura
+  `utm_source`/`utm_medium`/`utm_campaign` e o site de origem (referrer),
+  guarda na sessão e acrescenta à mensagem do WhatsApp, por exemplo
+  "(vim pelo Instagram)". Cliques no WhatsApp disparam o evento
+  `clique_whatsapp` para dataLayer/gtag e `CliqueWhatsApp` para o pixel da
+  Meta somente se os IDs estiverem preenchidos em `assets/js/config.js`
+  (nenhum ID inventado).
+
+### Links de divulgação com UTM padronizada
+Troque o domínio quando o endereço próprio entrar no ar:
+- Instagram (bio): `https://serimpressosgrafica.pages.dev/?utm_source=instagram&utm_medium=bio`
+- Instagram (post/story): `https://serimpressosgrafica.pages.dev/?utm_source=instagram&utm_medium=post`
+- Facebook: `https://serimpressosgrafica.pages.dev/?utm_source=facebook&utm_medium=post`
+- Perfil da Empresa no Google: `https://serimpressosgrafica.pages.dev/?utm_source=google_perfil&utm_medium=perfil`
+- LinkedIn: `https://serimpressosgrafica.pages.dev/?utm_source=linkedin&utm_medium=post`
+- YouTube: `https://serimpressosgrafica.pages.dev/?utm_source=youtube&utm_medium=descricao`
+- Prospecção por direct: `https://serimpressosgrafica.pages.dev/?utm_source=direct_prospeccao&utm_medium=direct`

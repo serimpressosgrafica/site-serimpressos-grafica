@@ -139,7 +139,7 @@ footer a{color:#fff}
 .boas-vindas p{font-size:1.08rem;color:var(--cinza);max-width:34rem}
 .boas-vindas .acoes{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
 .btn-whatsapp-grande{font-size:1.08rem;padding:.95rem 1.4rem;box-shadow:var(--sombra)}
-.atendente-terninho{width:min(360px,100%);height:auto;max-height:560px;object-fit:contain;justify-self:center;filter:drop-shadow(0 14px 24px rgba(0,92,40,.22))}
+.atendente-terninho{cursor:pointer;transform-origin:50% 100%;width:min(360px,100%);height:auto;max-height:560px;object-fit:contain;justify-self:center;filter:drop-shadow(0 14px 24px rgba(0,92,40,.22))}
 footer .btn-contato{background:var(--amarelo);border-color:var(--amarelo);color:#17301f!important}
 @media(max-width:680px){
  .btn-cabecalho{font-size:.85rem;padding:.42rem .8rem}
@@ -157,3 +157,6 @@ footer .btn-contato{background:var(--amarelo);border-color:var(--amarelo);color:
  .boas-vindas p{font-size:.8rem}
  .atendente-terninho{max-height:300px}
 }
+
+.atendente-terninho.falando{animation:mascote-falando .55s ease-in-out infinite alternate}
+@keyframes mascote-falando{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(-7px) rotate(.6deg)}}

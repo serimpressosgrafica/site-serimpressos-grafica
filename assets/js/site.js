@@ -249,29 +249,39 @@ marcar();
 girar();
 })();
 
-/* Boas-vindas em áudio: os navegadores bloqueiam som automático ao abrir
-   a página, então a mensagem toca no primeiro toque/clique da visita,
-   uma única vez por sessão. */
+/* Boas-vindas em áudio com a voz da mascote: os navegadores bloqueiam som
+   automático ao abrir a página, então a mensagem toca no primeiro
+   toque/clique da visita, uma única vez por sessão. Tocar na mascote
+   repete a saudação. */
 (function(){
 "use strict";
-if(!("speechSynthesis" in window))return;
-var CHAVE="serimpressos-boas-vindas-audio";
-try{if(sessionStorage.getItem(CHAVE))return;}catch(e){}
-var jaFalou=false;
+var CHAVE="serimpressos-boas-vindas-audio-v2";
+var audio=new Audio("assets/audio/boas-vindas-serimpressos-grafica.mp3");
+audio.preload="auto";
+var mascote=document.querySelector(".atendente-terninho");
+function animar(ligado){
+ if(mascote)mascote.classList.toggle("falando",ligado);
+}
+audio.addEventListener("play",function(){animar(true);});
+audio.addEventListener("ended",function(){animar(false);});
+audio.addEventListener("pause",function(){animar(false);});
 function falar(){
+ try{audio.currentTime=0;}catch(e){}
+ var p=audio.play();
+ if(p&&p.catch)p.catch(function(){animar(false);});
+}
+var jaFalou=false;
+try{jaFalou=!!sessionStorage.getItem(CHAVE);}catch(e){}
+function primeiraVez(){
  if(jaFalou)return;
  jaFalou=true;
  try{sessionStorage.setItem(CHAVE,"1");}catch(e){}
- var fala=new SpeechSynthesisUtterance("Olá, seja bem-vindo à Serimpressos Gráfica, em que posso ajudar?");
- fala.lang="pt-BR";
- fala.rate=0.98;
- var vozes=window.speechSynthesis.getVoices()||[];
- var voz=vozes.filter(function(v){return /^pt[-_]BR/i.test(v.lang);})[0]||
-         vozes.filter(function(v){return /^pt/i.test(v.lang);})[0];
- if(voz)fala.voice=voz;
- window.speechSynthesis.cancel();
- window.speechSynthesis.speak(fala);
+ falar();
 }
-document.addEventListener("pointerdown",falar,{once:true,passive:true});
-document.addEventListener("keydown",falar,{once:true});
+document.addEventListener("pointerdown",primeiraVez,{once:true,passive:true});
+document.addEventListener("keydown",primeiraVez,{once:true});
+if(mascote){
+ mascote.title="Toque para ouvir a saudação";
+ mascote.addEventListener("click",function(e){e.preventDefault();falar();});
+}
 })();

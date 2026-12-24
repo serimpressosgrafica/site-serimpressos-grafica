@@ -255,8 +255,8 @@ girar();
    repete a saudação. */
 (function(){
 "use strict";
-var CHAVE="serimpressos-boas-vindas-audio-v2";
-var audio=new Audio("assets/audio/boas-vindas-serimpressos-grafica.mp3");
+var CHAVE="serimpressos-boas-vindas-audio-v3";
+var audio=new Audio("assets/audio/boas-vindas-serimpressos-grafica-v2.mp3");
 audio.preload="auto";
 var mascote=document.querySelector(".atendente-terninho");
 function animar(ligado){

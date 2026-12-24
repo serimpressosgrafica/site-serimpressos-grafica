@@ -129,3 +129,31 @@ footer a{color:#fff}
  html{scroll-behavior:auto}
  .carrossel-trilho{scroll-behavior:auto}
 }
+
+/* Atendente de terninho verde no topo da home + WhatsApp em destaque */
+.btn-cabecalho{padding:.5rem .95rem;font-size:.95rem}
+.boas-vindas{padding:2.2rem 0 1.6rem;background:linear-gradient(180deg,#fff,var(--verde-claro))}
+.boas-vindas-grade{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.boas-vindas .selo-verde{display:inline-block;background:var(--verde-claro);border:1px solid var(--verde);color:var(--verde-escuro);padding:.3rem .8rem;border-radius:999px;font-weight:700}
+.boas-vindas h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:.7rem 0}
+.boas-vindas p{font-size:1.08rem;color:var(--cinza);max-width:34rem}
+.boas-vindas .acoes{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn-whatsapp-grande{font-size:1.08rem;padding:.95rem 1.4rem;box-shadow:var(--sombra)}
+.atendente-terninho{width:min(360px,100%);height:auto;max-height:560px;object-fit:contain;justify-self:center;filter:drop-shadow(0 14px 24px rgba(0,92,40,.22))}
+footer .btn-contato{background:var(--amarelo);border-color:var(--amarelo);color:#17301f!important}
+@media(max-width:680px){
+ .btn-cabecalho{font-size:.85rem;padding:.42rem .8rem}
+ .boas-vindas{padding:1.2rem 0 .8rem}
+ .boas-vindas-grade{grid-template-columns:1.25fr .75fr;gap:.9rem;align-items:center}
+ .boas-vindas .selo-verde{font-size:.68rem;padding:.16rem .55rem}
+ .boas-vindas h2{font-size:1.28rem;margin:.45rem 0}
+ .boas-vindas p{font-size:.86rem;line-height:1.42;margin:0}
+ .boas-vindas .acoes{flex-direction:column;align-items:stretch;gap:.45rem;margin-top:.8rem}
+ .boas-vindas .acoes .btn{font-size:.82rem;padding:.55rem .7rem}
+ .atendente-terninho{width:100%;max-height:340px}
+}
+@media(max-width:380px){
+ .boas-vindas h2{font-size:1.12rem}
+ .boas-vindas p{font-size:.8rem}
+ .atendente-terninho{max-height:300px}
+}

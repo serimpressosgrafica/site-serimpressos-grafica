@@ -187,3 +187,7 @@ footer .btn-contato{background:var(--amarelo);border-color:var(--amarelo);color:
 
 .banner-principal .atendente-terninho{width:min(430px,100%);max-height:600px}
 @media(max-width:680px){.banner-principal .atendente-terninho{max-height:380px}}
+
+.banner-principal .boas-vindas-grade{grid-template-columns:1.1fr .9fr}
+.banner-principal .atendente-terninho{width:min(520px,100%);max-height:680px}
+@media(max-width:680px){.banner-principal .boas-vindas-grade{grid-template-columns:1.15fr .85fr}.banner-principal .atendente-terninho{max-height:440px}}
